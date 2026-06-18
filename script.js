@@ -4,3 +4,5 @@ titulo2.textContent = "Cliente";
 let paciente = document.querySelector("# primeiro-paciente");
 let tdPeso = paciente.querySelector(".info-peso");
 
+console.log(paciente);
+console.log(tdPeso);
