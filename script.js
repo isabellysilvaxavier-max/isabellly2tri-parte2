@@ -1,3 +1,6 @@
-var titulo2 = document.querySelector("h2")
+var titulo2 = document.querySelector("h2");
 titulo2.textContent = "Cliente";
+
+let paciente = document.querySelector("# primeiro-paciente");
+let tdPeso = paciente.querySelector(".info-peso");
 
