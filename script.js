@@ -13,14 +13,24 @@ let valorAltura =tdPeso.textContent;
 /*Equação para cálculo do IMC*/
 let imc = valorPeso / (valorAltura * valorAltura);
 
+let pesoValido = true;
+let alturaValida = true;
+
+/*A */
 let tdImc = paciente.querySelector('.info-imc')
 tdImc.textContent = imc
 
-/*estrutura de verificação de peso e altura*/
+/*Estrutura de verificação de peso e altura*/
 if(valorPeso < 0 || valorPeso > 350){
     alert("Peso Inválido!");
+    let pesoValido = false;
 
 }
 if(valorAltura < 0 || valorAltura > 3.00){
-    alert("Autura Inválida");
+    alert("Altura Inválida!");
+    let alturaValida = false;
 }
+ if(pessoValido && alturaValida){
+    let tdImc = paciente.querySelector(".info-imc");
+    tdImc.textContent = imc;
+ }
