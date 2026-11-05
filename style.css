@@ -1,157 +1,171 @@
 *{
-	box-sizing: border-box;
- }
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 
 body{
-	font-family: "Helvetica Neue", "Helvetica", Helvetica, Arial, sans-serif;
-	font-size: 14px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 20px;
 }
+
 
 header{
-	background-color: #333;
-	height: 3em;
-	color: #FFF;
-	margin-bottom: 1em;
+    text-align: center;
+    margin-bottom: 25px;
 }
+
 
 header h1{
-	font-size: 2em;
-	display:inline-block;
-	vertical-align:	middle;
-}
-header h2{
-	font-size: 2em;
-	display:inline-block;
-	vertical-align:	middle;
+    color: #38bdf8;
+    font-size: 2.2em;
 }
 
-header .container:before{
-	content: '';
-	display:inline-block;
-	height: 100%;
-	vertical-align:	middle;
-}
 
 .container{
-	width: 60%;
-	height: 100%;
-	margin: 0 auto;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
 
-section{
-	margin: 2em 0;
-	overflow: hidden;
+
+.painel-cadastro{
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    border-radius: 1px solid #334155;
+}
+.painel-cadastro h2{
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #94a3b8;
+}
+.painel-cadastro form{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.painel-cadastro input, .painel-cadastro select{
+    background:#0f172a;
+    color: #ffffff;
+    border: 1px solid #475569;
+    padding: 10px;
+    border: 6px;
+    flex: 1 1 180px;
 }
 
-section h2{
-	font-size: 3em;
-	display: block;
-	padding-bottom: .5em;
-	border-bottom: 1px solid #ccc;
-	margin-bottom: .5em;
+
+.btn-salvar{
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-salvar:hover{
+    background-color: #0369a1;
 }
 
-table{
-	width: 100%;
-	margin-bottom : .5em;
-    table-layout: fixed;
 
+.filtros{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.filtros button{
+    background-color: #334155;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    margin: 0 4px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.filtros button:hover{
+    background-color: #475569;
 }
 
-td, th {
-	padding: .7em;
-	margin: 0;
-	border: 1px solid #ccc;
-	text-align: center;
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-th{
-	font-weight: bold;
-	background-color: #EEE;
+
+.card{
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #334155;
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card h3{
+    color: #f1f5f9;
+    font-size: 1.1em;
+    margin-bottom: 5px;
 }
 
-label{
-	color: #555;
-	display: block;
-	margin-bottom: .2em;
+
+.tag-categoria{
+    background: #0284c7;
+    font-size: 0.75em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
 }
 
-.campo{
-	margin: 0;
-	padding-bottom: 1em;
-	width: 100%;
-	border: 1px solid #ccc;
-	padding: .7em;
-	width: 100%;
+
+.info{
+    font-size: 0.9em;
+    color: #94a3b8;
+    margin-bottom: 5px;
 }
 
-.campo-medio{
-	display: inline-block;
-	padding-right: .5em;
+
+.nota{
+    color: #facc15;
+    font-weight: bold;
 }
 
-.grupo{
-	width: 32%;
-	display: inline-block;
-	padding: 10px 0px;
+
+.card-acoes{
+    margin-top: 15px;
+    display: flex;
+    gap: 8px;
 }
 
-button{
-	padding: .5em 2em;
-	border: 0;
-	border-bottom: 3px solid;
-	font-size: 1.2em;
-	cursor: pointer;
-	margin: 0;
-	margin-top: -3px;
-	color: #fff;
-	background-color:#0c8cd3;
-	border-color: #04324c;
-	width: 20%;
-    display: block;
-    clear: both;
-    margin: 10px 0px;
 
+.btn-status{
+    background-color: #334155;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: 1;
+    font-size: 0.8em;
 }
 
-button:active{
-	margin-top:0px;
-	border: 0;
+
+.btn-deletar{
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex:1;
+    font-size: 0.8em;
 }
 
-button[disabled=disabled], button:disabled {
-    background-color: gray;
-	border-color: darkgray;
 
-}
-
-.adicionar-paciente{
-    margin-top: 30px;
-}
-
-.campo-invalido{
-	border: 1px solid red;
-}
-
-.paciente-invalido{
-	background-color: lightcoral;
-}
-
-#mensagens-erro{
-	color: red;
-}
-
-.fadeOut{
-	opacity: 0;
-	transition: 0.5s;
-}
-
-#filtrar-tabela{
-	width: 200px;
-	height: 30px;
-	margin-bottom: 10px;
-}
-
-.invisivel{
-	display: none;
-}

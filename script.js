@@ -1,44 +1,100 @@
-var titulo2 = document.querySelector("h2");
-titulo2.textContent = "Clientes";
+let colecaoMidia = [];
 
-/*Acessando a tag td e buscando o valor do campo peso*/
-let paciente = document.querySelectorAll(".paciente");
-let tdPeso = paciente.querySelector(".info-peso");
-let valorPeso =tdPeso.textContent;
+async function carregarCatalogo(){
+    //Acessa a tag que exibirá os cards
+    //Emite mensagem de espera
+    const container_card = document.getElementById('catalogo-grid');
+    container_card.innerHTML = '<p> Carregando intes, aguarde.</p>';
 
-/*Acessando a tag td e buscando o valor do campo altura*/
-let tdAltura = paciente.querySelector(".info-altura");
-let valorAltura =tdPeso.textContent;
+try{
+    //método GET. fetch() já possui get como padrão
+    const resposta = await fetch('dados.json');
+    if(!resposta.ok) throw new Error('Erro ao buscar dados');
+       //Transforma os dados no formato json()
+    colecaoMidia = await resposta.json();
+    renderizarGrid(colecaoMidia);
 
-/*Equação para cálculo do IMC*/
-let imc = valorPeso / (valorAltura * valorAltura);
-let pesoValido = true;
-let alturaValida = true;
-
-/*Adição do valor IMC na tabela */
-let tdImc = paciente.querySelector('.info-imc')
-tdImc.textContent = imc
-
-
-if(pesoValido && alturaValida){
-    let tdImc = paciente.querySelector(".info-imc");
-    tdImc.textContent = imc;
-
+}catch(erro){
+     container_card.innerHTML = `<p style ="color:#ef4444;">
+     Erro ao carregar catálogo: ${erro.message}</p>`;
 }
-for(i = 0; i < paciente.length; i++){
-let paciente = pacinte[i];
-let tdPeso = paciente.querySelector(".info-peso")
-let peso = tdPeso.textContent;
+}
 
-}
-/*Estrutura de verificação de peso e altura*/
-if(valorPeso <=0 || valorPeso >=350){
-    let pesoValido = false;
-    tdImc.textContent = "Peso Inválido!"
+//Métodos POST
+ async function adicionarItem(event){
+    event.preventDefault();
 
-}
-if(valorAltura <=0 || valorAltura >= 3.00){
-    let alturaValida = false;
-    tdImc.textContent = "Altura Inválida"
-}
+    const novoItem ={
+        id: Date.now(),
+        titulo: document.getElementById('titulo').value,
+        categoria: document.getElementById('categoria').value,
+        plataforma: document.getElementById('plataforma').value,
+        nota: parseFloat (document.getElementById('nota').value),
+        status: "jogando"
+    };
+    try{
+        colecaoMidia.push(novoItem);
+        renderizarGrid(colecaoMidia);
+
+        document.getElementById('form-midia').reset();
+        alert('Item adicionado á lista com sucesso!')
+    }catch(erro){ 
+        alert("Erro ao enviar requisição")//POST
+
+    }
+    }
  
+function renderizarGrid(lista){
+    const container = document.getElementById('catalogo-grid');
+    container.innerHTML = '';
+
+    if(lista.length ===0){
+        container.innerHTML = `<p class="info">Nenhum item cadastro
+        nesta categoria</p>`;
+        return;
+    }
+lista.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML =`
+    ${item.capa?`<img> src="${item.capa}" alt="${item.titulo}" class="capa-midia"`:''}
+    <div>
+        <span class= "tag-categoria">${item.categoria}</span>
+        <h3>${item.titulo}</h3>
+        <p class="info">Plataforma:${item.plataforma}</p>
+        <p class="info">Nota:<span class="nota">${item.nota.toFixed(1)}</span></p>
+        <p class="info">Status: <strong>${item.status}</strong></p>
+
+        
+    </div>
+    
+
+
+    `;
+    container.appendChild(card);
+    
+});
+}
+//Excuta a função e carregarCatalogo quando inicia a página
+document.addEventListener('DOMContentLoaded',carregarCatalogo);
+
+    
+   /*Metodo PATCH: Alterar o status, como jogando assistido, etc...*/
+   async function alterarStatus(id){ 
+    const item = colecaoMidia.find(m => m.id === id);
+    if (!item) return;
+
+    //Alterar o status sequencialmente
+    const statuOpecoes = ["jogar","jogando","jogado","Assistir","assistindo"];
+    const proximoStatus = statuOpecoes[(statuOpecoes.indexOf(item.status)+1)%statuOpecoes.length];
+
+    try{
+        item.status = proximoStatus;
+        renderizarGrid(colecaoMidia);
+    }catch(erro){
+        alert("Erro ao atualizar o status");
+    }
+    }
+   //Executa a função de carregarCatalogo quando inicia a página
+   document.addEventListener('DOMContentLoaded', carregarCatalogo);

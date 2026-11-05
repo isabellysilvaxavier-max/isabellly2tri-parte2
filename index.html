@@ -3,71 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabela Nutrição</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Hub de Mídias</title>
+    <link rel ="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="container">
-            <h1 class="titulo"> Morais Nutrição</h1>
-        </div>
+        <h1>Hub de Mídias</h1>
+        <p>Gerenciador de jogos, filmes e Séries</p>
     </header>
-    <main>
-        <section class="conainer">
-            <h2 class="titulo-secundario"> Meus clientes</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Peso (kg)</th>
-                        <th>Altura (m)</th>
-                        <th>Gordura Corporal(%)</th>
-                        <th>IMC</th>
-                    </tr>
-                </thead>
-                <tbody id="Tabela-pacientes">
-                    <tr class="paciente" id="primeiro-paciente">
-                        <td class="info-nome">Duda</td>
-                        <td class="info-peso">100</td>
-                        <td class="info-altura">2.00</td>
-                        <td class="info-gordura">10</td>
-                        <td class="info-imc">0</td>
-                </tr>
-                <tr class="paciente" id="segundo-paciente">
-                    <td class="info-nome">Maria</td>
-                    <td class="info-peso">80</td>
-                    <td class="info-altura">3.00</td>
-                    <td class="info-gordura">40</td>
-                    <td class="info-imc">0</td>
-            </tr>
-            <tr class="paciente" id="terceiro-paciente">
-                <td class="info-nome">Kennedy</td>
-                <td class="info-peso">54</td>
-                <td class="info-altura">1.40</td>
-                <td class="info-gordura">15</td>
-                <td class="info-imc">0</td>
-        </tr>
+    <main class="container">
+        <section class="painel-cadastro">
+            <h2>Adicionar á Lista de Mídia</h2>
+            
+            <form action=""id="form-midia" onsubmit="adicionarItem(event)">
+                <input type="text" id="titulo" placeholder="Ex: pou" required>
+                <select id="categoria" required>
+                    <option value="">categoria</option>
+                    <option value="Jogos">Jogos</option>
+                   <option value="Filmes">Filmes</option>
+                   <option value="Series">Séries</option>
+                </select>
+                <input type="text" id="plataforma" placeholder="Ex:netflix, app store">
+                <input type="number" id="nota" step="0.1" min="0" 
+                max="9.5" placeholder="Ex:0 a 9.5"required>
+                <button type= "submit" class="btn-salvar">Adicionar</button>
+            </form>
 
-        <tr class="paciente" id="quarto-paciente">
-            <td class="info-nome">Isa</td>
-            <td class="info-peso">46</td>
-            <td class="info-altura">1.61</td>
-            <td class="info-gordura">6</td>
-            <td class="info-imc">0</td>
-    </tr>
-
-    <tr class="paciente" id="quinto-paciente">
-        <td class="info-nome">Julia</td>
-        <td class="info-peso">80</td>
-        <td class="info-altura">1.53</td>
-        <td class="info-gordura">15</td>
-        <td class="info-imc">0</td>
-</tr>
-
-                </tbody>
-            </table>
+        </section>
+        <section class="painel-catalogo">
+            <div class="filtros">
+                <button>Todos</button>
+                <button>Jogos</button>
+                <button>Filmes</button>
+                <button>Séries</button>
+          
+            </div>
+            <div id="catalogo-grid" class="grid">
+        <!--os card serão exibidos aqui-->
+        </div>
         </section>
     </main>
+    
     <script src="script.js"></script>
 </body>
 </html>
